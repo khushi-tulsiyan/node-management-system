@@ -1,0 +1,16 @@
+{
+  "name": "node-management-node-app",
+  "version": "1.0.0",
+  "description": "Node app for distributed upload simulation",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "axios": "^1.8.4",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1"
+  }
+}

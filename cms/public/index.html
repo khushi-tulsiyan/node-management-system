@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Node Management Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <h1>Node Management Dashboard</h1>
+        <p id="summary">Loading...</p>
+      </header>
+
+      <section class="stats">
+        <article class="stat-card">
+          <p>Total Nodes</p>
+          <h2 id="statTotal">0</h2>
+        </article>
+        <article class="stat-card success">
+          <p>Connected</p>
+          <h2 id="statConnected">0</h2>
+        </article>
+        <article class="stat-card danger">
+          <p>Disconnected</p>
+          <h2 id="statDisconnected">0</h2>
+        </article>
+      </section>
+
+      <section class="panel-grid">
+        <article class="panel">
+          <h3>Node Topology</h3>
+          <div id="topology" class="topology">
+            <svg id="topologyLinks" aria-hidden="true"></svg>
+            <div class="cms-core">CMS</div>
+            <div id="topologyNodes"></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h3>Live Events</h3>
+          <ul id="events"></ul>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h3>Registered Nodes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Node ID</th>
+                <th>Host</th>
+                <th>Status</th>
+                <th>Last Upload</th>
+                <th>Result</th>
+                <th>Updated</th>
+              </tr>
+            </thead>
+            <tbody id="nodeRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

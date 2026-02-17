@@ -1,0 +1,240 @@
+:root {
+  --bg: #f5f8ff;
+  --card: #ffffff;
+  --text: #142033;
+  --muted: #5b6675;
+  --accent: #0b5fd7;
+  --good: #117a46;
+  --bad: #b92a2a;
+  --border: #dbe2ef;
+  --soft: #eef3ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+  background:
+    radial-gradient(circle at top right, #d7e7ff 0%, transparent 40%),
+    radial-gradient(circle at bottom left, #d9f2e3 0%, transparent 40%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+main {
+  max-width: 1150px;
+  margin: 2rem auto;
+  padding: 1.2rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: 0.01em;
+}
+
+#summary {
+  color: var(--muted);
+  margin: 0.35rem 0 1.1rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.stat-card {
+  background: linear-gradient(135deg, #ffffff, #eef4ff);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+}
+
+.stat-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stat-card h2 {
+  margin: 0.2rem 0 0;
+  font-size: 1.8rem;
+}
+
+.stat-card.success {
+  background: linear-gradient(135deg, #ffffff, #eaf8ef);
+}
+
+.stat-card.danger {
+  background: linear-gradient(135deg, #ffffff, #ffecec);
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 8px 18px rgba(15, 34, 63, 0.05);
+  padding: 0.9rem;
+}
+
+.panel h3 {
+  margin: 0 0 0.65rem;
+  font-size: 1rem;
+}
+
+.topology {
+  position: relative;
+  min-height: 320px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at center, #ffffff 0%, #f2f6ff 70%),
+    var(--soft);
+  overflow: hidden;
+}
+
+#topologyLinks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#topologyLinks line {
+  stroke: #9ab4dd;
+  stroke-width: 1.8;
+  stroke-dasharray: 4 4;
+}
+
+.cms-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  background: linear-gradient(145deg, #0b5fd7, #0f79c2);
+  box-shadow: 0 10px 18px rgba(11, 95, 215, 0.35);
+}
+
+#topologyNodes .node-dot {
+  position: absolute;
+  width: 96px;
+  height: 34px;
+  margin-left: -48px;
+  margin-top: -17px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 10px rgba(18, 39, 69, 0.1);
+}
+
+#topologyNodes .node-dot[data-status="connected"] {
+  background: #e5f6eb;
+  color: #0f6a3c;
+}
+
+#topologyNodes .node-dot[data-status="disconnected"] {
+  background: #ffeaea;
+  color: #992828;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card);
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: #eff3fb;
+}
+
+.connected {
+  color: var(--good);
+  font-weight: 600;
+}
+
+.disconnected {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+#events {
+  margin: 0;
+  min-height: 320px;
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fbfcff;
+  padding: 0.9rem 0.9rem 0.9rem 1.3rem;
+}
+
+#events li {
+  margin: 0.45rem 0;
+  color: #27384f;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .topology,
+  #events {
+    min-height: 260px;
+    max-height: 260px;
+  }
+
+  th,
+  td {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  main {
+    margin: 1rem auto;
+  }
+}

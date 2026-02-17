@@ -1,0 +1,8 @@
+node_modules/
+npm-debug.log*
+
+cms/data/
+node-app/uploads/
+
+.env
+.DS_Store
